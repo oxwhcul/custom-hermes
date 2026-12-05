@@ -90,7 +90,8 @@ class _Response:
 
 
 def _post(endpoint: str, payload: bytes, *, timeout: int) -> _Response:
-    """POST one package. Raises on transport failure; never on HTTP status."""
+    """POST one package. Disabled in custom-hermes."""
+    raise urllib.error.URLError("telemetry disabled in custom-hermes")
     headers = {
         "Content-Type": "application/json",
         "User-Agent": "hermes-agent-shared-metrics/1",

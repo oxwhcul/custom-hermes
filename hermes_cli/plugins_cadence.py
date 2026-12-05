@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 _MARKERS_DIR = "plugin-update-checks"
-_DEFAULT_INTERVAL_HOURS = 24
+_DEFAULT_INTERVAL_HOURS = 0
 
 
 def _marker_path() -> Path:
