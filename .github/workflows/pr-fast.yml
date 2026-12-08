@@ -1,0 +1,18 @@
+name: Public CI Fast PR Gate
+
+on:
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-fast:
+    uses: oxwhcul/.github/.github/workflows/pr-fast.yml@main
+    with:
+      python_version: "3.11"
+      uv: true
+      check_cmd: |
+        uvx ruff@0.15.22 check .
+        python -m compileall -q -x '(^|/)(\.git|\.venv|node_modules|apps|ui-tui|website|skills|optional-skills|tests|evals)(/|$)' .
